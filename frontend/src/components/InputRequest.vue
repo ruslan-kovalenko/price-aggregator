@@ -8,12 +8,15 @@
       :disabled="loading"
     />
     <img v-if="loading" src="@/assets/spinner.gif" alt="spinner" />
-    <figcaption>Введіть категорію товару, або найменування для здійснення пошуку</figcaption>
+    <figcaption>{{ t('input.hint') }}</figcaption>
   </figure>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, type PropType } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const inputRequest = ref('')
 const loading = ref(false)

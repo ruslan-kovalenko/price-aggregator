@@ -33,7 +33,7 @@ export async function scrapperWrapper(
     }
 
     await page.waitForSelector(params.waitForSelector, {
-      timeout: 10000,
+      timeout: params.waitForSelectorTimeoutMs ?? 10000,
     });
 
     if (params.minCards) {

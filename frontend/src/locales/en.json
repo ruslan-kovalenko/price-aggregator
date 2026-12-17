@@ -1,0 +1,18 @@
+{
+  "input": {
+    "hint": "Enter a product category or name to search"
+  },
+  "discounts": {
+    "name": "Name",
+    "discount": "Discount",
+    "oldPrice": "Old price",
+    "newPrice": "New price",
+    "link": "Link",
+    "goTo": "Open",
+    "currency": "UAH"
+  },
+  "language": {
+    "uk": "UA",
+    "en": "EN"
+  }
+}

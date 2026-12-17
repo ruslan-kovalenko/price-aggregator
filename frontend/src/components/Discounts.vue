@@ -1,11 +1,11 @@
 <template>
   <div class="container" v-if="hasAnyItem()">
     <div class="header rowItem">
-      <span>Найменування</span>
-      <span>Дисконт</span>
-      <span>Стара ціна</span>
-      <span>Нова ціна</span>
-      <span>Посилання</span>
+      <span>{{ t('discounts.name') }}</span>
+      <span>{{ t('discounts.discount') }}</span>
+      <span>{{ t('discounts.oldPrice') }}</span>
+      <span>{{ t('discounts.newPrice') }}</span>
+      <span>{{ t('discounts.link') }}</span>
     </div>
     <hr />
     <div v-for="(shopItem, index) in data" :key="index">
@@ -13,17 +13,20 @@
       <div v-for="item in shopItem" class="rowItem" :key="item.name">
         <span>{{ item.name }}</span>
         <span class="discount">{{ item.discount }}%</span>
-        <span>{{ item.oldPrice }} грн</span>
-        <span>{{ item.price }} грн</span>
-        <a target="_blank" :href="item.link">Перейти</a>
+        <span>{{ item.oldPrice }} {{ t('discounts.currency') }}</span>
+        <span>{{ item.price }} {{ t('discounts.currency') }}</span>
+        <a target="_blank" :href="item.link">{{ t('discounts.goTo') }}</a>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Product } from '@/types/product';
+import type { Product } from '@/types/product'
 import { type PropType } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps({
   data: {

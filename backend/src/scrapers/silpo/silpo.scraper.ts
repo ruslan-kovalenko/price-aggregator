@@ -4,6 +4,8 @@ import { ICategoryScraper } from '../category-scraper.interface';
 import { Product } from 'src/products/types/product/product';
 import { scrapperWrapper } from '../scrapper.wrapper';
 
+const PRODUCT_CARD = 'article.product-card';
+
 @Injectable()
 export class SilpoScraper implements ICategoryScraper {
   constructor(private configService: ConfigService) {}
@@ -16,11 +18,17 @@ export class SilpoScraper implements ICategoryScraper {
         baseUrlName: 'SILPO_URL',
         searchParam: 'find',
         searchUrlPrefix: 'search',
-        waitForSelector: 'shop-silpo-common-product-card',
+        waitForSelector: PRODUCT_CARD,
+        waitForSelectorTimeoutMs: 25_000,
+        minCards: {
+          selector: PRODUCT_CARD,
+          count: 1,
+          maxAttempts: 40,
+        },
       },
       (input, baseUrl) => {
         const items = Array.from(
-          document.querySelectorAll('shop-silpo-common-product-card'),
+          document.querySelectorAll('article.product-card'),
         );
 
         return items.reduce<Product[]>((acc, item) => {
@@ -37,17 +45,16 @@ export class SilpoScraper implements ICategoryScraper {
             return acc;
           }
 
-          const discountNumber = discount.textContent
-            ?.trim()
-            .split('\n')[0]
-            .replace('%', '')
-            .trim()
-            .replace(' ', '');
+          const discountNumber = discount.textContent?.match(/-?\d+/)?.[0];
+          if (!discountNumber) return acc;
+
           const volume = item.querySelector(
             '.ft-flex.ft-justify-between .ft-typo-14-semibold',
           );
 
-          const linkEl = item.querySelector('a');
+          const linkEl =
+            item.querySelector('a.product-card__link') ||
+            item.querySelector('a');
           const priceEl = item
             .querySelector('.product-card-price__displayPrice')
             ?.textContent?.replace('грн', '')

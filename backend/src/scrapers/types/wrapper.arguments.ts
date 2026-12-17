@@ -11,6 +11,7 @@ export type WrapperArguments = {
   searchParam: string;
   searchUrlPrefix: string;
   waitForSelector: string;
+  waitForSelectorTimeoutMs?: number;
   afterGoto?: (page: Page) => Promise<void>;
   beforeEvaluate?: (page: Page) => Promise<void>;
   minCards?: {

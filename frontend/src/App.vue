@@ -1,4 +1,5 @@
 <template>
+  <LanguageSwitcher />
   <main>
     <picture>
       <source media="(min-width: 1201px)" srcset="./assets/background-xl.jpg" />
@@ -16,6 +17,7 @@
 import Product from '../types/product'
 import InputRequest from './components/InputRequest.vue'
 import Discounts from './components/Discounts.vue'
+import LanguageSwitcher from './components/LanguageSwitcher.vue'
 import { ref } from 'vue'
 
 const data = ref<Product[]>([])
@@ -24,7 +26,9 @@ const requestCallback = async (input: string): Promise<Product[]> => {
   const apiUrl = import.meta.env.VITE_API_URL
 
   try {
-    const fetchResponse = await fetch(`${apiUrl}/products?input=${input}`)
+    const fetchResponse = await fetch(
+      `${apiUrl}/products?input=${encodeURIComponent(input)}`,
+    )
     data.value = await fetchResponse.json()
   } catch (err: Error) {
     console.log(err)
