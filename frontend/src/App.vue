@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import Product from '../types/product'
+import type { Product } from '@/types/product'
 import InputRequest from './components/InputRequest.vue'
 import Discounts from './components/Discounts.vue'
 import LanguageSwitcher from './components/LanguageSwitcher.vue'
@@ -23,14 +23,14 @@ import { ref } from 'vue'
 const data = ref<Product[]>([])
 
 const requestCallback = async (input: string): Promise<Product[]> => {
-  const apiUrl = import.meta.env.VITE_API_URL
+  const apiUrl = import.meta.env.VITE_API_URL ?? ''
 
   try {
     const fetchResponse = await fetch(
       `${apiUrl}/products?input=${encodeURIComponent(input)}`,
     )
     data.value = await fetchResponse.json()
-  } catch (err: Error) {
+  } catch (err) {
     console.log(err)
     data.value = []
   }

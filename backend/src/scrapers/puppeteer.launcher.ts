@@ -8,7 +8,15 @@ const MAC_CHROME =
 export async function launchBrowser(
   configService: ConfigService,
 ): Promise<Browser> {
-  const options: Parameters<typeof puppeteer.launch>[0] = { headless: true };
+  const options: Parameters<typeof puppeteer.launch>[0] = {
+    headless: true,
+    args: [
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--disable-dev-shm-usage',
+      '--disable-gpu',
+    ],
+  };
 
   const executablePath = configService.get<string>('PUPPETEER_EXECUTABLE_PATH');
 
